@@ -7,7 +7,7 @@ export const SUN = [685,179.6,58] as const;
 
 export default function Mark({ ring = "currentColor", sun = "#FF7A2F", ...p }: SVGProps<SVGSVGElement> & { ring?: string; sun?: string }) {
   return (
-    <svg viewBox="130 130 770 760" aria-hidden {...p}>
+    <svg viewBox="115 117 800 800" aria-hidden {...p}>
       <path d={ENSO} fill={ring} />
       <circle cx={TAIL[0]} cy={TAIL[1]} r={TAIL[2]} fill={ring} />
       <circle cx={SUN[0]} cy={SUN[1]} r={SUN[2]} fill={sun} />

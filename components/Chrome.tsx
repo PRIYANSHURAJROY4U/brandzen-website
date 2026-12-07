@@ -72,7 +72,7 @@ export function Footer() {
           <h4>BrandZen</h4>
           <ul>
             <li><Link href="/#services">Services</Link></li>
-            <li><Link href="/#method">The Zen method</Link></li>
+            <li><Link href="/#method">How we work</Link></li>
             <li><Link href="/social-media/">Social media</Link></li>
             <li><Link href="/ai-reels/">AI reels</Link></li>
           </ul>

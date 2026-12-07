@@ -54,8 +54,8 @@ export function BzHero() {
           local SEO, websites and AI reels, plus SellandGrow for e-commerce. Run by a calm, senior team from India’s tier-1 colleges.
         </p>
         <div className="hero-ctas">
-          <Link href="#contact" className="btn" data-magnetic>Start a project <Arrow /></Link>
-          <Link href="#services" className="btn ghost" data-magnetic>Explore services</Link>
+          <Link href="#contact" className="btn" data-magnetic>Get a free consultation <Arrow /></Link>
+          <Link href="#services" className="btn ghost" data-magnetic>See what we do</Link>
         </div>
         <div className="hero-proof">
           <span><Cap /> Tier-1 college team</span>
@@ -133,7 +133,7 @@ export function Services() {
               <div>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
-                <span className="more">{s.href.startsWith("/") ? "Learn more" : "Get a quote"} <Arrow /></span>
+                <span className="more">{s.href.startsWith("/") ? "See how it works" : "Ask for a free quote"} <Arrow /></span>
               </div>
             </Link>
           ))}

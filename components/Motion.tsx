@@ -7,6 +7,14 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Land just below the fixed nav, skipping a section's own top padding so the heading sits in view.
+export const anchorOffset = (el: HTMLElement) => {
+  const pad = parseFloat(getComputedStyle(el).paddingTop) || 0;
+  if (el.classList.contains("map-sec")) return pad; // pinned map: land where the pin starts
+  if (el.classList.contains("section")) return Math.max(0, pad - 40) - 100;
+  return -100;
+};
+
 /**
  * Global motion layer:
  * - Lenis smooth scroll synced with GSAP ScrollTrigger
@@ -36,13 +44,14 @@ export default function Motion() {
       const el = document.querySelector(url.hash);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: -90 });
+      // capture phase + preventDefault: Next.js Link sees defaultPrevented and skips its own scroll
+      lenis.scrollTo(el as HTMLElement, { offset: anchorOffset(el as HTMLElement) });
       history.replaceState(null, "", url.hash);
     };
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
 
     return () => {
-      document.removeEventListener("click", onClick);
+      document.removeEventListener("click", onClick, true);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
@@ -67,7 +76,16 @@ export default function Motion() {
         gsap.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
       }
     });
-    const t = setTimeout(() => ScrollTrigger.refresh(), 400);
+    // After pins and layout settle, land exactly on the #section the URL asks for
+    // (covers links like /#contact clicked from another page).
+    const t = setTimeout(() => {
+      ScrollTrigger.refresh();
+      const h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (h) {
+        const l = (window as unknown as { lenis?: Lenis }).lenis;
+        if (l) l.scrollTo(h, { offset: anchorOffset(h), immediate: true }); else h.scrollIntoView();
+      }
+    }, 450);
     return () => { clearTimeout(t); ctx.revert(); };
   }, [path]);
 

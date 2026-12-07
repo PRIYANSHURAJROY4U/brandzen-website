@@ -35,9 +35,9 @@ export const pillars: Pillar[] = [
 export const services = [
   { k: "brand", title: "Brand identity", body: "Positioning, logo, colours, type and a voice that makes you instantly recognisable.", href: "#contact" },
   { k: "social", title: "Social media & content", body: "Calendars, design, reels and posting, run every month so your feed never goes quiet.", href: "/social-media/" },
-  { k: "ads", title: "Performance ads", body: "Meta and Google campaigns built around cost per lead and profit, not likes.", href: "#contact" },
+  { k: "ads", title: "Ads that bring customers", body: "Instagram, Facebook and Google ads that bring real enquiries and sales at a cost that makes sense.", href: "#contact" },
   { k: "seo", title: "Local SEO", body: "Google Business Profile, reviews and local search so nearby customers find you first.", href: "#contact" },
-  { k: "ecom", title: "E-commerce growth", body: "Store launch, profit-first ads, RTO control and retention through SellandGrow.", href: "/sellandgrow/" },
+  { k: "ecom", title: "E-commerce growth", body: "We set up your online store, run ads that make profit and cut returned orders, through SellandGrow.", href: "/sellandgrow/" },
   { k: "reels", title: "AI reels", body: "Scroll-stopping product reels and explainers, made with AI and directed by people.", href: "/ai-reels/" },
   { k: "web", title: "Websites", body: "Fast, good-looking sites and landing pages designed to turn visits into enquiries.", href: "#contact" },
 ];
@@ -45,7 +45,7 @@ export const services = [
 export const bzProblems = [
   { q: "Nobody remembers our brand.", a: "We sharpen your positioning and build an identity people recognise in one scroll." },
   { q: "We post every day but nothing happens.", a: "A content system built on hooks, formats and goals, with monthly reviews of what actually worked." },
-  { q: "Our ads burn money.", a: "We rebuild campaigns around cost per lead and profit, test creatives weekly and cut what doesn’t pay." },
+  { q: "Our ads burn money.", a: "We rebuild your ads around real enquiries and profit, try new ad designs every week and stop what doesn’t pay." },
   { q: "Local customers can’t find us on Google.", a: "Google Business Profile, reviews and local SEO so you show up when people nearby search." },
   { q: "We want to start selling online.", a: "SellandGrow, our e-commerce arm, launches your store and runs profit-first ads from day one." },
   { q: "We need more content than we can shoot.", a: "AI reels give you a steady stream of on-brand video without a full shoot every time." },
@@ -76,30 +76,30 @@ export const platforms = [
 ];
 
 export const usps = [
-  { k: "profit", title: "Profitability-first marketing", body: "We judge campaigns on margin after ad spend, returns and shipping, not on vanity ROAS." },
-  { k: "rto", title: "RTO reduction management", body: "COD confirmation, pin-code risk and courier mix, so fewer parcels come back." },
-  { k: "lab", title: "Creative testing lab", body: "Hooks, formats and offers tested in structured rounds. Winners scale, losers stop fast." },
+  { k: "profit", title: "Ads that make profit", body: "We judge every campaign on what you actually keep after ad spend, returns and shipping." },
+  { k: "rto", title: "Fewer returned orders (RTO)", body: "We confirm COD orders, avoid risky pin codes and pick better couriers, so fewer parcels come back." },
+  { k: "lab", title: "Fresh ads every week", body: "We keep testing new ad designs, hooks and offers. What works gets more budget, what doesn’t stops fast." },
   { k: "launch", title: "Complete seller launch service", body: "Domain, store, payments, shipping, pixel and first campaign, done as one package." },
-  { k: "dash", title: "Transparent performance dashboard", body: "One live view of spend, orders, RTO and profit. No PDF reports hiding the numbers." },
-  { k: "crm", title: "Retention and CRM management", body: "WhatsApp and email flows that turn first orders into repeat buyers." },
-  { k: "ops", title: "Integrated growth operations", body: "Ads, store, logistics and creatives run by one team that talks to each other." },
+  { k: "dash", title: "Clear numbers, always", body: "One simple live view of spend, orders, returns and profit. No confusing reports." },
+  { k: "crm", title: "Customers who come back", body: "WhatsApp and email messages that turn first-time buyers into repeat customers." },
+  { k: "ops", title: "One team for everything", body: "Ads, store, shipping and creatives handled by one team, so nothing falls through the cracks." },
 ];
 
 export const problems = [
-  { q: "We spend on ads but profit doesn’t move.", a: "We rebuild targets around contribution margin per SKU, then cut spend that sells at a loss." },
-  { q: "Too many COD orders come back.", a: "RTO playbook: order confirmation, risky pin-code filters, prepaid nudges and courier analysis." },
-  { q: "Our creatives stop working after a week.", a: "A testing lab ships fresh hooks every cycle, so fatigue is caught before ROAS drops." },
+  { q: "We spend on ads but profit doesn’t move.", a: "We work out the real profit on each product, then stop spending on ads that sell at a loss." },
+  { q: "Too many COD orders come back.", a: "We confirm orders before shipping, filter risky pin codes, nudge buyers to prepay and pick better couriers." },
+  { q: "Our creatives stop working after a week.", a: "We launch fresh ad designs every week, so your ads never go stale." },
   { q: "We want to sell online but don’t know where to start.", a: "The launch kit sets up domain, store, Razorpay, Shiprocket, pixel and your first campaign." },
   { q: "Our agency sends reports we can’t read.", a: "You get a live dashboard and a plain-language growth review every month." },
   { q: "Customers buy once and never return.", a: "WhatsApp retention flows, win-back offers and post-purchase journeys." },
 ];
 
 export const stages = [
-  { n: "01", title: "Find the intent", body: "Audit your catalogue, margins, RTO and competitors. Find who buys and why.", tools: ["Analytics", "Marketplaces"] },
-  { n: "02", title: "Strategize", body: "Pick hero SKUs, price points, channels and a budget that protects profit.", tools: ["Meta", "Google"] },
-  { n: "03", title: "Launch", body: "Store, payments, shipping, pixel and conversion tracking wired up.", tools: ["Shopify", "Razorpay", "Shiprocket"] },
-  { n: "04", title: "Test & optimise", body: "Creative lab, landing-page CRO and COD controls, every single week.", tools: ["Instagram", "YouTube"] },
-  { n: "05", title: "Scale & retain", body: "Scale winners, track SKU-level profit, bring buyers back on WhatsApp.", tools: ["WhatsApp", "CRM"] },
+  { n: "01", title: "Understand", body: "We study your products, margins, returns and competitors to learn who buys and why.", tools: ["Analytics", "Marketplaces"] },
+  { n: "02", title: "Plan", body: "We pick your best products, prices, channels and a budget that protects profit.", tools: ["Meta", "Google"] },
+  { n: "03", title: "Launch", body: "Store, payments, shipping and sales tracking, all set up and connected.", tools: ["Shopify", "Razorpay", "Shiprocket"] },
+  { n: "04", title: "Test & improve", body: "New ads, better product pages and fewer returned COD orders, improved every week.", tools: ["Instagram", "YouTube"] },
+  { n: "05", title: "Grow", body: "Put more behind what works, track profit per product and bring buyers back on WhatsApp.", tools: ["WhatsApp", "CRM"] },
 ];
 
 export type Plan = {

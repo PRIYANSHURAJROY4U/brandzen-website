@@ -45,7 +45,7 @@ export default function Pricing() {
               <div className="price-sub">{quarter ? `₹${p.price.toLocaleString("en-IN")} × 3 months` : "Billed monthly"}</div>
               <ul className="feat">{p.features.map((f) => <li key={f}><Check />{f}</li>)}</ul>
               <p className="note">{p.note}</p>
-              <Link className="btn" href={`#contact`} data-plan={p.id} data-cursor="Let’s go">Start with {p.name.split(" ")[0]} <Arrow /></Link>
+              <Link className="btn" href={`#contact`} data-plan={p.id} data-cursor="Let’s go">Choose {p.name.split(" ")[0]} <Arrow /></Link>
             </article>
           ))}
         </div>
