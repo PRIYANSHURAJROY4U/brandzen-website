@@ -4,10 +4,10 @@ import { social } from "@/content/site";
 import { Chat, Heart, Send } from "../Icons";
 
 const TYPES = {
-  reel: { label: "Reel", color: "#c8ff2e" },
-  post: { label: "Post", color: "#8b6cff" },
+  reel: { label: "Reel", color: "#ff7a2f" },
+  post: { label: "Post", color: "#7a54aa" },
   story: { label: "Story", color: "#ff6b4a" },
-  boost: { label: "Boost", color: "#2bb8ff" },
+  boost: { label: "Boost", color: "#ffb36b" },
   collab: { label: "Creator collab", color: "#ffd23f" },
 } as const;
 type T = keyof typeof TYPES;
@@ -97,10 +97,10 @@ export function Tiers() {
 }
 
 const posts = [
-  { bg: "linear-gradient(135deg,#ff6b4a,#8b6cff)", t: "New drop. Only 50 pieces.", l: "2.1K", c: "184" },
-  { bg: "linear-gradient(135deg,#c8ff2e,#2bb8ff)", t: "How to style it 3 ways", l: "4.8K", c: "312" },
+  { bg: "linear-gradient(135deg,#ff6b4a,#7a54aa)", t: "New drop. Only 50 pieces.", l: "2.1K", c: "184" },
+  { bg: "linear-gradient(135deg,#ff7a2f,#ffb36b)", t: "How to style it 3 ways", l: "4.8K", c: "312" },
   { bg: "linear-gradient(135deg,#ffd23f,#ff6b4a)", t: "Real reviews, real buyers", l: "1.6K", c: "97" },
-  { bg: "linear-gradient(135deg,#8b6cff,#15151f)", t: "Behind the brand", l: "3.3K", c: "205" },
+  { bg: "linear-gradient(135deg,#7a54aa,#15151f)", t: "Behind the brand", l: "3.3K", c: "205" },
 ];
 
 export function FeedPhone() {

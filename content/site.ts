@@ -1,20 +1,74 @@
 // Single source of truth for site copy, plans and prices.
-// Prices and plan contents come from the SellandGrow pricing sheet.
+// BrandZen is the umbrella agency. SellandGrow is its e-commerce segment;
+// SellandGrow prices and plans come from the SellandGrow pricing sheet.
 // Swap this file for a CMS / API fetch later without touching components.
 
 export const site = {
-  name: "SellandGrow",
+  name: "BrandZen",
+  handle: "@brandzen4u",
   domain: "", // TODO: add once purchased (then add public/CNAME and drop the basePath)
-  tagline: "Sell more. Grow smarter.",
+  tagline: "Brand. Sell. Grow.",
   // Empty values are hidden on the site.
   contact: {
     whatsapp: "918340388583", // digits only with country code
     email: "", // TODO: add later
     phone: "+91 83403 88583",
-    instagram: "", // TODO: add later (full profile URL)
+    instagram: "https://www.instagram.com/brandzen4u/",
     city: "India",
   },
 };
+
+/* ================= BrandZen (umbrella) ================= */
+
+export const capabilities = [
+  "Brand identity", "Social media", "Meta Ads", "Google Ads", "Local SEO", "Websites",
+  "AI reels", "Influencer marketing", "E-commerce launch", "WhatsApp retention", "Content strategy", "Google Business Profile",
+];
+
+export type Pillar = { k: "brand" | "sell" | "grow"; word: string; line: string; items: string[] };
+export const pillars: Pillar[] = [
+  { k: "brand", word: "Brand.", line: "Look like the brand people already trust.", items: ["Brand strategy & positioning", "Logo & visual identity", "Brand voice & messaging", "Websites & landing pages"] },
+  { k: "sell", word: "Sell.", line: "Turn attention into orders, leads and walk-ins.", items: ["Meta & Google Ads", "E-commerce launch (SellandGrow)", "Local SEO & Google Business Profile", "Conversion-focused pages"] },
+  { k: "grow", word: "Grow.", line: "Keep the momentum compounding, month after month.", items: ["Social media & content", "AI reels & short video", "Influencer campaigns", "WhatsApp retention & CRM"] },
+];
+
+export const services = [
+  { k: "brand", title: "Brand identity", body: "Positioning, logo, colours, type and a voice that makes you instantly recognisable.", href: "#contact" },
+  { k: "social", title: "Social media & content", body: "Calendars, design, reels and posting, run every month so your feed never goes quiet.", href: "/social-media/" },
+  { k: "ads", title: "Performance ads", body: "Meta and Google campaigns built around cost per lead and profit, not likes.", href: "#contact" },
+  { k: "seo", title: "Local SEO", body: "Google Business Profile, reviews and local search so nearby customers find you first.", href: "#contact" },
+  { k: "ecom", title: "E-commerce growth", body: "Store launch, profit-first ads, RTO control and retention through SellandGrow.", href: "/sellandgrow/" },
+  { k: "reels", title: "AI reels", body: "Scroll-stopping product reels and explainers, made with AI and directed by people.", href: "/ai-reels/" },
+  { k: "web", title: "Websites", body: "Fast, good-looking sites and landing pages designed to turn visits into enquiries.", href: "#contact" },
+];
+
+export const bzProblems = [
+  { q: "Nobody remembers our brand.", a: "We sharpen your positioning and build an identity people recognise in one scroll." },
+  { q: "We post every day but nothing happens.", a: "A content system built on hooks, formats and goals, with monthly reviews of what actually worked." },
+  { q: "Our ads burn money.", a: "We rebuild campaigns around cost per lead and profit, test creatives weekly and cut what doesn’t pay." },
+  { q: "Local customers can’t find us on Google.", a: "Google Business Profile, reviews and local SEO so you show up when people nearby search." },
+  { q: "We want to start selling online.", a: "SellandGrow, our e-commerce arm, launches your store and runs profit-first ads from day one." },
+  { q: "We need more content than we can shoot.", a: "AI reels give you a steady stream of on-brand video without a full shoot every time." },
+];
+
+export const method = [
+  { n: "01", title: "Listen", body: "Understand your business, customers, margins and competitors before touching anything.", tools: ["Audit", "Research"] },
+  { n: "02", title: "Position", body: "Find the sharpest angle and shape a brand people remember.", tools: ["Strategy", "Identity"] },
+  { n: "03", title: "Build", body: "Website, store, profiles, tracking and content engine, set up properly.", tools: ["Website", "Google Profile"] },
+  { n: "04", title: "Launch & test", body: "Campaigns and content go live. Hooks, offers and audiences are tested every week.", tools: ["Ads", "Reels"] },
+  { n: "05", title: "Grow", body: "Scale what works, bring customers back, and report it all in plain language.", tools: ["WhatsApp", "Reports"] },
+];
+
+export const bzFaqs = [
+  { q: "What does BrandZen do?", a: "We’re a full-service marketing agency: brand identity, social media, performance ads, local SEO, websites and AI reels. Our e-commerce arm, SellandGrow, focuses on online sellers." },
+  { q: "How is BrandZen different from SellandGrow?", a: "BrandZen is the umbrella. SellandGrow is the BrandZen team that only works with e-commerce sellers, with fixed monthly plans built for online stores." },
+  { q: "How much does it cost?", a: "SellandGrow plans start at ₹4,999/month. Branding, social, ads and AI reels are quoted on what you need. Tell us your goals and we’ll send a clear, fixed quote." },
+  { q: "Who is on the team?", a: "A small, senior team from India’s tier-1 colleges with hands-on experience in marketing, content and e-commerce." },
+  { q: "Is there a lock-in?", a: "No long contracts. Retainers are monthly. We earn the next month with results." },
+  { q: "Can I start with just one service?", a: "Yes. Many clients start with social media, ads or a brand refresh and add more as they grow." },
+];
+
+/* ================= SellandGrow (e-commerce segment) ================= */
 
 export const platforms = [
   "Meta Ads", "Google Ads", "Shopify", "WooCommerce", "Razorpay", "Shiprocket",

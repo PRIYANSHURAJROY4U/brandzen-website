@@ -26,7 +26,7 @@ export default function Pricing() {
     <section className="section" id="pricing" aria-labelledby="price-title">
       <div className="wrap">
         <div className="head">
-          <div><span className="kicker">Pricing</span><h2 id="price-title" data-reveal>Fixed monthly fee. <span className="serif lime">No surprises.</span></h2></div>
+          <div><span className="kicker">Pricing</span><h2 id="price-title" data-reveal>Fixed monthly fee. <span className="serif sun">No surprises.</span></h2></div>
           <p data-reveal>Pick the stage you’re at. Ad spend goes straight from your account to Meta or Google, so you always own it.</p>
         </div>
 

@@ -28,7 +28,7 @@ export function Preloader() {
   if (gone) return null;
   return (
     <div className="preloader" aria-hidden style={{ clipPath: n >= 100 ? "inset(0 0 100% 0)" : "inset(0)", transition: "clip-path .7s cubic-bezier(.76,0,.24,1)" }}>
-      <span className="word">SellandGrow</span>
+      <span className="word">BrandZen</span>
       <div className="count">{n}<i>%</i></div>
       <div className="bar"><b style={{ transform: `scaleX(${n / 100})` }} /></div>
     </div>
@@ -51,7 +51,7 @@ export function Fab() {
     <div className="fab">
       <button className={`top${top ? "" : " off"}`} onClick={toTop} aria-label="Back to top" tabIndex={top ? 0 : -1}><ArrowUp /></button>
       {wa ? (
-        <a className="wa" href={`https://wa.me/${wa}?text=${encodeURIComponent("Hi SellandGrow, I want to grow my online sales.")}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-cursor="Chat"><WhatsApp /></a>
+        <a className="wa" href={`https://wa.me/${wa}?text=${encodeURIComponent("Hi BrandZen, I want to grow my brand.")}`} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-cursor="Chat"><WhatsApp /></a>
       ) : (
         <Link className="wa" href="/#contact" aria-label="Talk to us" data-cursor="Talk"><WhatsApp /></Link>
       )}
@@ -66,23 +66,24 @@ export function Footer() {
       <div className="foot-grid">
         <div>
           <Logo />
-          <p>Performance marketing, store launches, social media and AI reels for Indian sellers who want profit, not just traffic.</p>
+          <p>A marketing agency for brands that want to be remembered and chosen. Brand. Sell. Grow.</p>
         </div>
         <div>
-          <h4>Grow</h4>
+          <h4>BrandZen</h4>
           <ul>
-            <li><Link href="/#growth-map">How we grow</Link></li>
-            <li><Link href="/#launch-kit">Launch kit</Link></li>
-            <li><Link href="/#pricing">Pricing</Link></li>
-            <li><Link href="/#calculator">Profit calculator</Link></li>
+            <li><Link href="/#services">Services</Link></li>
+            <li><Link href="/#method">The Zen method</Link></li>
+            <li><Link href="/social-media/">Social media</Link></li>
+            <li><Link href="/ai-reels/">AI reels</Link></li>
           </ul>
         </div>
         <div>
-          <h4>Services</h4>
+          <h4>SellandGrow</h4>
           <ul>
-            <li><Link href="/social-media/">Social media &amp; influencers</Link></li>
-            <li><Link href="/ai-reels/">AI reel generation</Link></li>
-            <li><Link href="/#plan-finder">Find your plan</Link></li>
+            <li><Link href="/sellandgrow/">E-commerce growth</Link></li>
+            <li><Link href="/sellandgrow/#pricing">Plans &amp; pricing</Link></li>
+            <li><Link href="/sellandgrow/#launch-kit">Launch kit</Link></li>
+            <li><Link href="/sellandgrow/#calculator">RTO calculator</Link></li>
           </ul>
         </div>
         <div>
@@ -91,13 +92,13 @@ export function Footer() {
             {c.email && <li><a href={`mailto:${c.email}`}>{c.email}</a></li>}
             {c.phone && <li><a href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a></li>}
             {c.whatsapp && <li><a href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener">WhatsApp us</a></li>}
-            {c.instagram && <li><a href={c.instagram} target="_blank" rel="noopener">Instagram</a></li>}
+            {c.instagram && <li><a href={c.instagram} target="_blank" rel="noopener">Instagram {site.handle}</a></li>}
             <li><Link href="/#contact">Book a free audit</Link></li>
           </ul>
         </div>
       </div>
-      <p className="giant" aria-hidden>Selland<em>Grow</em></p>
-      <div className="legal"><span>© {new Date().getFullYear()} SellandGrow. All rights reserved.</span><span>Sell more. Grow smarter.</span></div>
+      <p className="giant" aria-hidden>Brand<em>Zen</em></p>
+      <div className="legal"><span>© {new Date().getFullYear()} BrandZen. All rights reserved.</span><span>Brand. Sell. Grow.</span></div>
     </footer>
   );
 }

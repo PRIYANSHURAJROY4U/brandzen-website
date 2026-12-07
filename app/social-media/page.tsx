@@ -8,7 +8,7 @@ import QuoteBand from "@/components/QuoteBand";
 
 export const metadata: Metadata = {
   title: "Social media & influencer marketing",
-  description: "Content calendars, daily posting, paid boosts and influencer campaigns for Indian brands. Social media management by SellandGrow.",
+  description: "Content calendars, daily posting, paid boosts and influencer campaigns for Indian brands. Social media management by BrandZen.",
 };
 
 export default function Social() {
@@ -31,7 +31,7 @@ export default function Social() {
       <section className="section" aria-labelledby="svc-title">
         <div className="wrap">
           <div className="head">
-            <div><span className="kicker">What’s included</span><h2 id="svc-title" data-reveal>Everything social, <span className="serif lime">one team.</span></h2></div>
+            <div><span className="kicker">What’s included</span><h2 id="svc-title" data-reveal>Everything social, <span className="serif sun">one team.</span></h2></div>
             <p data-reveal>Pick the full set or just the parts you need. We’ll shape the retainer around your goals and budget.</p>
           </div>
           <div className="grid3" data-stagger>
@@ -52,7 +52,7 @@ export default function Social() {
       <section className="section" aria-labelledby="inf-title">
         <div className="wrap">
           <div className="head">
-            <div><span className="kicker">Influencer marketing</span><h2 id="inf-title" data-reveal>The right creator <span className="serif lime">beats</span> the biggest one.</h2></div>
+            <div><span className="kicker">Influencer marketing</span><h2 id="inf-title" data-reveal>The right creator <span className="serif sun">beats</span> the biggest one.</h2></div>
             <p data-reveal>Tap a tier to see where it fits. Most D2C brands win with a mix of nano and micro creators.</p>
           </div>
           <Tiers />

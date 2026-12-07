@@ -94,7 +94,7 @@ export function ProfitCalc() {
     <section className="section" id="calculator" aria-labelledby="calc-title">
       <div className="wrap">
         <div className="head">
-          <div><span className="kicker">RTO profit calculator</span><h2 id="calc-title" data-reveal>How much are returns <span className="serif lime">costing you?</span></h2></div>
+          <div><span className="kicker">RTO profit calculator</span><h2 id="calc-title" data-reveal>How much are returns <span className="serif sun">costing you?</span></h2></div>
           <p data-reveal>Move the sliders to match your store. See what failed COD deliveries burn every month, and what cutting them is worth.</p>
         </div>
         <div className="calc">
@@ -112,7 +112,7 @@ export function ProfitCalc() {
             </div>
             <div className="compare-bars" aria-hidden>
               <div className="cbar">Today<span><b style={{ width: `${(lossNow / max) * 100}%`, background: "var(--coral)" }} /></span></div>
-              <div className="cbar">With us<span><b style={{ width: `${(lossNew / max) * 100}%`, background: "var(--lime)" }} /></span></div>
+              <div className="cbar">With us<span><b style={{ width: `${(lossNew / max) * 100}%`, background: "var(--sun)" }} /></span></div>
             </div>
             <div className="gain">
               <small>If RTO drops by 30%</small>

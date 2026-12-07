@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { stages } from "@/content/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,14 +9,22 @@ gsap.registerPlugin(ScrollTrigger);
 const P = [
   [90, 440], [300, 330], [500, 385], [710, 225], [915, 120],
 ] as const;
-// Tool satellites per stage: [label, dx, dy]
-const SAT: [string, number, number][][] = [
-  [["Analytics", -10, -120], ["Marketplaces", 90, 90]],
-  [["Meta", -80, -120], ["Google", 70, -130]],
-  [["Shopify", -120, 120], ["Razorpay", 0, 140], ["Shiprocket", 130, 110]],
-  [["Instagram", -110, -110], ["YouTube", 40, -140]],
-  [["WhatsApp", -20, -95], ["CRM", 30, 130]],
-];
+type Stage = { n: string; title: string; body: string; tools: string[] };
+
+// Tool chips sit on the opposite side of each node's label.
+function sats(stages: Stage[]) {
+  return stages.map((st, i) => {
+    const [, y] = P[i];
+    let up = i % 2 === 0;
+    if (up && y - 140 < 10) up = false;
+    const xs = st.tools.length === 3 ? [-125, 0, 125] : st.tools.length === 2 ? [-85, 80] : [0];
+    return st.tools.map((t, k) => {
+      const w = t.length * 9 + 30, x = P[i][0];
+      const dx = Math.max(w / 2 + 4, Math.min(1000 - w / 2 - 4, x + xs[k])) - x;
+      return [t, dx, (up ? -1 : 1) * (st.tools.length === 3 && k === 1 ? 145 : 115)] as [string, number, number];
+    });
+  });
+}
 
 function curve() {
   let d = `M${P[0][0]},${P[0][1]}`;
@@ -30,7 +37,8 @@ function curve() {
 }
 const D = curve();
 
-export default function GrowthMap() {
+export default function GrowthMap({ stages, id = "growth-map", kicker = "The growth map", title }: { stages: Stage[]; id?: string; kicker?: string; title: React.ReactNode }) {
+  const SAT = sats(stages);
   const sec = useRef<HTMLElement>(null);
   const pin = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0);
@@ -53,20 +61,20 @@ export default function GrowthMap() {
   const s = stages[active];
 
   return (
-    <section className="map-sec" id="growth-map" ref={sec} aria-labelledby="map-title">
+    <section className="map-sec" id={id} ref={sec} aria-labelledby="map-title">
       <div className="map-pin" ref={pin}>
         <div className="map-head">
           <div>
-            <span className="kicker">The growth map</span>
-            <h2 id="map-title" style={{ marginTop: 14 }}>From first click<br />to <span className="serif lime">repeat buyer.</span></h2>
+            <span className="kicker">{kicker}</span>
+            <h2 id="map-title" style={{ marginTop: 14 }}>{title}</h2>
           </div>
           <div className="map-steps" aria-hidden><b>{s.n}</b>/05</div>
         </div>
         <div className="map-body">
-          <svg className="map-svg" viewBox="0 0 1000 560" role="img" aria-label="Five-stage growth workflow: find the intent, strategize, launch, test and optimise, scale and retain">
+          <svg className="map-svg" viewBox="0 0 1000 560" role="img" aria-label={`Five-stage workflow: ${stages.map((x) => x.title).join(", ")}`}>
             <defs>
               <linearGradient id="flowgrad" x1="0" x2="1">
-                <stop offset="0" stopColor="#8b6cff" /><stop offset="1" stopColor="#c8ff2e" />
+                <stop offset="0" stopColor="#7a54aa" /><stop offset="1" stopColor="#ff7a2f" />
               </linearGradient>
               <mask id="flowmask">
                 <path d={D} pathLength={1} stroke="#fff" strokeWidth={40} fill="none" strokeDasharray="1 1" strokeDashoffset={1 - p} />
@@ -78,7 +86,7 @@ export default function GrowthMap() {
               const [x, y] = P[i], sx = x + dx, sy = y + dy, w = label.length * 9 + 30;
               const on = reached(i);
               return (
-                <g key={label} className={`sat${on ? " on" : ""}`}>
+                <g key={label + i} className={`sat${on ? " on" : ""}`}>
                   <line className={`spoke${on ? " on" : ""}`} x1={x} y1={y} x2={sx} y2={sy} />
                   <rect x={sx - w / 2} y={sy - 18} width={w} height={36} rx={18} />
                   <text x={sx} y={sy + 5}>{label}</text>

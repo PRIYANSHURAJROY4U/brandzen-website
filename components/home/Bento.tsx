@@ -28,7 +28,7 @@ export default function Bento() {
     <section className="section" aria-labelledby="usp-title">
       <div className="wrap">
         <div className="head">
-          <div><span className="kicker">Why SellandGrow</span><h2 id="usp-title" data-reveal>Seven things other agencies <span className="serif lime">skip.</span></h2></div>
+          <div><span className="kicker">Why SellandGrow</span><h2 id="usp-title" data-reveal>Seven things other agencies <span className="serif sun">skip.</span></h2></div>
           <p data-reveal>We don’t stop at clicks. We own the whole path from ad to doorstep to second order.</p>
         </div>
         <div className="bento" data-stagger>

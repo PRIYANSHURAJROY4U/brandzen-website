@@ -1,34 +1,47 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { faqs, plans, site } from "@/content/site";
+import { plans, site } from "@/content/site";
 import { Arrow, Briefcase, Cap, Chat, Check, Heart, Plus, Target, Users } from "../Icons";
 
 export function Segments() {
   return (
-    <section className="section" aria-labelledby="seg-title">
+    <section className="section" id="segments" aria-labelledby="seg-title">
       <div className="wrap">
         <div className="head">
-          <div><span className="kicker">Just need one thing?</span><h2 id="seg-title" data-reveal>Take a service <span className="serif lime">on its own.</span></h2></div>
-          <p data-reveal>Not every brand needs the full growth stack. These two services work as stand-alone retainers.</p>
+          <div><span className="kicker">Inside BrandZen</span><h2 id="seg-title" data-reveal>Specialist teams, <span className="serif sun">one roof.</span></h2></div>
+          <p data-reveal>Three focused teams you can hire on their own, or together as one growth partner.</p>
         </div>
-        <div className="segs" data-stagger>
+        <div className="segs three" data-stagger>
+          <Link href="/sellandgrow/" className="segcard s0" data-cursor="Explore" data-reveal>
+            <div className="seg-art" aria-hidden>
+              <div className="mini-board">
+                <small>Online sales · sample</small>
+                <b>▲ Profit first</b>
+                <div className="mini-bars">{[30, 40, 36, 52, 48, 62, 70, 84].map((h, i) => <i key={i} style={{ ["--h" as string]: `${h}%` }} />)}</div>
+              </div>
+            </div>
+            <div className="tags"><span>E-commerce</span><span>From ₹4,999/mo</span></div>
+            <h3>SellandGrow</h3>
+            <p>Our e-commerce arm. Store launch, profit-first ads, RTO control and retention for online sellers.</p>
+            <span className="btn">Explore SellandGrow <Arrow /></span>
+          </Link>
           <Link href="/social-media/" className="segcard s1" data-cursor="Explore" data-reveal>
             <div className="seg-art" aria-hidden>
               <div className="bubbles"><span><Heart /> 2.4K</span><span><Chat /> 186</span><span>@creator collab</span></div>
             </div>
-            <div className="tags"><span>Posting</span><span>Boosting</span><span>Influencers</span><span>Community</span></div>
-            <h3>Social media &amp; influencer marketing</h3>
+            <div className="tags"><span>Posting</span><span>Boosting</span><span>Influencers</span></div>
+            <h3>Social media</h3>
             <p>A content calendar, daily posting, paid boosts and creator campaigns, run for you every month.</p>
             <span className="btn">Explore social <Arrow /></span>
           </Link>
           <Link href="/ai-reels/" className="segcard s2" data-cursor="Watch" data-reveal>
             <div className="seg-art" aria-hidden>
-              <div className="phone"><div className="scr" style={{ background: "linear-gradient(160deg,#c8ff2e,#2b6cff)" }} /></div>
+              <div className="phone"><div className="scr" style={{ background: "linear-gradient(160deg,#ff7a2f,#2a1d3a)" }} /></div>
             </div>
-            <div className="tags"><span>Product reels</span><span>Hinglish voiceover</span><span>UGC-style</span></div>
-            <h3>AI reel generation</h3>
-            <p>Scroll-stopping reels for your products, made with AI and directed by humans. Fast and on-brand.</p>
+            <div className="tags"><span>Product reels</span><span>Hinglish voiceover</span></div>
+            <h3>AI reels</h3>
+            <p>Scroll-stopping reels for your products, made with AI and directed by people.</p>
             <span className="btn">See AI reels <Arrow /></span>
           </Link>
         </div>
@@ -40,17 +53,17 @@ export function Segments() {
 export function Team() {
   const creds = [
     { i: <Cap />, t: "Tier-1 college alumni", d: "Our team studied at some of India’s top colleges." },
-    { i: <Briefcase />, t: "Hands-on experience", d: "Years of running ads, stores and content for real brands." },
-    { i: <Target />, t: "Profit-first thinking", d: "Trained to read P&Ls, not just ad dashboards." },
+    { i: <Briefcase />, t: "Hands-on experience", d: "Years of running brands, ads, stores and content." },
+    { i: <Target />, t: "Business-first thinking", d: "We read P&Ls and lead quality, not just likes." },
     { i: <Users />, t: "Small, senior team", d: "The people you meet are the people who do the work." },
   ];
   return (
-    <section className="section" aria-labelledby="team-title">
+    <section className="section light" aria-labelledby="team-title">
       <div className="wrap team">
         <div>
           <span className="kicker">Who you work with</span>
-          <h2 id="team-title" data-reveal style={{ marginTop: 16 }}>Big-league brains. <span className="serif lime">Seller-sized</span> fees.</h2>
-          <p className="team-lead" data-reveal>SellandGrow is run by people from India’s tier-1 colleges with solid experience in marketing and e-commerce. You get senior thinking without paying for a big-agency office.</p>
+          <h2 id="team-title" data-reveal style={{ marginTop: 16 }}>Calm minds. <span className="serif sun">Sharp</span> work.</h2>
+          <p className="team-lead" data-reveal>BrandZen is run by people from India’s tier-1 colleges with solid experience in branding, marketing and e-commerce. Senior thinking, without the big-agency overhead or noise.</p>
         </div>
         <div className="creds" data-stagger>
           {creds.map((c) => (
@@ -62,13 +75,13 @@ export function Team() {
   );
 }
 
-export function Faq() {
+export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <section className="section" aria-labelledby="faq-title">
       <div className="wrap">
-        <div className="head"><div><span className="kicker">FAQ</span><h2 id="faq-title" data-reveal>Straight <span className="serif lime">answers.</span></h2></div></div>
+        <div className="head"><div><span className="kicker">FAQ</span><h2 id="faq-title" data-reveal>Straight <span className="serif sun">answers.</span></h2></div></div>
         <div className="faq" data-stagger>
-          {faqs.map((f, i) => (
+          {items.map((f, i) => (
             <details key={f.q} open={i === 0} data-reveal>
               <summary>{f.q}<i><Plus /></i></summary>
               <p className="ans">{f.a}</p>
@@ -82,7 +95,7 @@ export function Faq() {
 
 type Errs = Partial<Record<"name" | "phone" | "message", string>>;
 
-export function Contact({ heading = "Let’s grow your sales.", defaultService = "" }: { heading?: string; defaultService?: string }) {
+export function Contact({ heading = "Let’s grow your brand.", defaultService = "" }: { heading?: string; defaultService?: string }) {
   const [service, setService] = useState(defaultService);
   const [errs, setErrs] = useState<Errs>({});
   const [sent, setSent] = useState(false);
@@ -92,7 +105,7 @@ export function Contact({ heading = "Let’s grow your sales.", defaultService =
     const on = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest<HTMLElement>("[data-plan]");
       const p = a && plans.find((x) => x.id === a.dataset.plan);
-      if (p) setService(p.name);
+      if (p) setService(`SellandGrow ${p.name}`);
     };
     document.addEventListener("click", on);
     return () => document.removeEventListener("click", on);
@@ -115,7 +128,7 @@ export function Contact({ heading = "Let’s grow your sales.", defaultService =
     const { whatsapp, email } = site.contact;
     // TODO: swap for a form endpoint / CRM API when available.
     if (whatsapp) window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    else if (email) window.location.href = `mailto:${email}?subject=${encodeURIComponent("Growth audit request")}&body=${encodeURIComponent(text)}`;
+    else if (email) window.location.href = `mailto:${email}?subject=${encodeURIComponent("BrandZen audit request")}&body=${encodeURIComponent(text)}`;
     setSent(true);
   };
 
@@ -124,9 +137,9 @@ export function Contact({ heading = "Let’s grow your sales.", defaultService =
   return (
     <section className="cta" id="contact" aria-labelledby="cta-title">
       <div>
-        <span className="kicker">Free growth audit</span>
+        <span className="kicker">Free brand audit</span>
         <h2 id="cta-title" style={{ marginTop: 16 }}>{heading}</h2>
-        <p>Tell us about your store. We’ll review your ads, store and RTO, and come back with three things to fix first. Free, no strings.</p>
+        <p>Tell us about your business. We’ll look at your brand, ads and online presence, and come back with three things to fix first. Free, no strings.</p>
         <ul className="cta-list">
           <li><Check /> Reply within one working day</li>
           <li><Check /> A real person from the team, not a bot</li>
@@ -159,14 +172,22 @@ export function Contact({ heading = "Let’s grow your sales.", defaultService =
               <label htmlFor="f-svc">What do you need?</label>
               <select id="f-svc" name="service" value={service} onChange={(e) => setService(e.target.value)}>
                 <option value="">Not sure yet</option>
-                {plans.map((p) => <option key={p.id}>{p.name}</option>)}
-                <option>Store launch kit</option>
-                <option>Social media &amp; influencer marketing</option>
-                <option>AI reel generation</option>
+                <optgroup label="BrandZen">
+                  <option>Brand identity</option>
+                  <option>Social media &amp; influencer marketing</option>
+                  <option>Performance ads (Meta / Google)</option>
+                  <option>Local SEO</option>
+                  <option>Website</option>
+                  <option>AI reel generation</option>
+                </optgroup>
+                <optgroup label="SellandGrow (e-commerce)">
+                  {plans.map((p) => <option key={p.id}>SellandGrow {p.name}</option>)}
+                  <option>Store launch kit</option>
+                </optgroup>
               </select>
             </div>
             <div className="fld full" {...fld("message")}>
-              <label htmlFor="f-msg">What are you selling, and what’s the main goal? *</label>
+              <label htmlFor="f-msg">What does your business do, and what’s the main goal? *</label>
               <textarea id="f-msg" name="message" rows={3} aria-invalid={!!errs.message} aria-describedby={errs.message ? "e-msg" : undefined} />
               {errs.message && <span className="err" id="e-msg">{errs.message}</span>}
             </div>

@@ -39,7 +39,7 @@ export default function LaunchKit() {
     <section className="section" id="launch-kit" aria-labelledby="kit-title">
       <div className="wrap">
         <div className="head">
-          <div><span className="kicker">Launch kit</span><h2 id="kit-title" data-reveal>Your store, <span className="serif lime">live.</span> Every cost upfront.</h2></div>
+          <div><span className="kicker">Launch kit</span><h2 id="kit-title" data-reveal>Your store, <span className="serif sun">live.</span> Every cost upfront.</h2></div>
           <p data-reveal>New to selling online? We set up everything below. Tick what you already have, then see what the tools will cost you.</p>
         </div>
 

@@ -3,10 +3,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Chat, Heart, Send, Wand } from "../Icons";
 
 const scenes = [
-  { bg: "radial-gradient(circle at 30% 20%,#8b6cff,#0b0b10 70%)", obj: "linear-gradient(135deg,#c8ff2e,#2bb8ff)", cap: "Stop scrolling." },
+  { bg: "radial-gradient(circle at 30% 20%,#7a54aa,#0b0b10 70%)", obj: "linear-gradient(135deg,#ff7a2f,#ffb36b)", cap: "Stop scrolling." },
   { bg: "radial-gradient(circle at 70% 30%,#ff6b4a,#0b0b10 70%)", obj: "linear-gradient(135deg,#ffd23f,#ff6b4a)", cap: "Meet your new favourite." },
-  { bg: "radial-gradient(circle at 40% 60%,#2bb8ff,#0b0b10 70%)", obj: "linear-gradient(135deg,#8b6cff,#ff6b4a)", cap: "Made in India. Loved everywhere." },
-  { bg: "radial-gradient(circle at 50% 40%,#c8ff2e,#0b0b10 70%)", obj: "linear-gradient(135deg,#fff,#c8ff2e)", cap: "Tap to shop →" },
+  { bg: "radial-gradient(circle at 40% 60%,#ffb36b,#0b0b10 70%)", obj: "linear-gradient(135deg,#7a54aa,#ff6b4a)", cap: "Made in India. Loved everywhere." },
+  { bg: "radial-gradient(circle at 50% 40%,#ff7a2f,#0b0b10 70%)", obj: "linear-gradient(135deg,#fff,#ff7a2f)", cap: "Tap to shop →" },
 ];
 
 export function ReelPhone() {
@@ -101,7 +101,7 @@ export function Studio() {
             <ol className="script">{board.lines.map(([t, l], i) => <li key={t} style={{ animationDelay: `${i * 0.12}s` }}><span>{t}</span>{l}</li>)}</ol>
             <div className="board-frames">
               {board.frames.map(([k, v], i) => (
-                <div className="frame" key={k} style={{ animationDelay: `${0.4 + i * 0.1}s`, background: ["linear-gradient(160deg,#8b6cff,#15151f)", "linear-gradient(160deg,#ff6b4a,#15151f)", "linear-gradient(160deg,#2bb8ff,#15151f)", "linear-gradient(160deg,#c8ff2e33,#15151f)"][i] }}>
+                <div className="frame" key={k} style={{ animationDelay: `${0.4 + i * 0.1}s`, background: ["linear-gradient(160deg,#7a54aa,#15151f)", "linear-gradient(160deg,#ff6b4a,#15151f)", "linear-gradient(160deg,#ffb36b,#15151f)", "linear-gradient(160deg,#ff7a2f33,#15151f)"][i] }}>
                   <em>{k}</em><span>{v}</span>
                 </div>
               ))}

@@ -5,13 +5,13 @@ import { Arrow, Check, WhatsApp } from "./Icons";
 /** Pricing block for services priced per requirement (social media, AI reels). */
 export default function QuoteBand({ service, points }: { service: string; points: string[] }) {
   const wa = site.contact.whatsapp;
-  const msg = encodeURIComponent(`Hi SellandGrow, I'd like a quote for ${service}.`);
+  const msg = encodeURIComponent(`Hi BrandZen, I'd like a quote for ${service}.`);
   return (
     <section className="section" aria-labelledby="quote-title">
       <div className="wrap quote">
         <div>
           <span className="kicker">Pricing</span>
-          <h2 id="quote-title" data-reveal style={{ marginTop: 16 }}>Custom quote, <span className="serif lime">built around you.</span></h2>
+          <h2 id="quote-title" data-reveal style={{ marginTop: 16 }}>Custom quote, <span className="serif sun">built around you.</span></h2>
           <p className="mute" data-reveal style={{ marginTop: 20, fontSize: 19, maxWidth: "44ch" }}>
             Every brand needs a different mix, so we price {service.toLowerCase()} on what you actually need. Tell us your goals and we’ll send a clear, fixed monthly quote.
           </p>

@@ -2,20 +2,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Arrow, LogoMark } from "./Icons";
+import { Arrow } from "./Icons";
+import Mark from "./Mark";
 
 const links = [
-  { href: "/#growth-map", label: "How we grow" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/#services", label: "Services" },
+  { href: "/sellandgrow/", label: "SellandGrow" },
   { href: "/social-media/", label: "Social media" },
   { href: "/ai-reels/", label: "AI reels" },
 ];
 
 export function Logo() {
   return (
-    <Link href="/" className="logo" aria-label="SellandGrow home">
-      <LogoMark className="logo-mark" />
-      <span>Selland<em>Grow</em></span>
+    <Link href="/" className="logo" aria-label="BrandZen home">
+      <Mark className="logo-mark" />
+      <span>Brand<em>Zen</em></span>
     </Link>
   );
 }
@@ -54,7 +55,7 @@ export default function Nav() {
             <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</Link>
           ))}
         </nav>
-        <Link href="/#contact" className="btn" data-magnetic>Free growth audit <Arrow /></Link>
+        <Link href="/#contact" className="btn" data-magnetic>Start a project <Arrow /></Link>
         <button className="burger" aria-label="Menu" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
           <span /><span />
         </button>
@@ -65,7 +66,7 @@ export default function Nav() {
             {l.label}<small>0{i + 1}</small>
           </Link>
         ))}
-        <Link href="/#contact" className="btn" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Free growth audit <Arrow /></Link>
+        <Link href="/#contact" className="btn" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Start a project <Arrow /></Link>
       </nav>
     </>
   );

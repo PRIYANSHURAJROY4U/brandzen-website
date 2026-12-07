@@ -1,27 +1,26 @@
-import Hero from "@/components/home/Hero";
+import { BzHero, Pillars, Services } from "@/components/bz/BzHome";
 import Problems, { Marquee } from "@/components/home/Problems";
 import GrowthMap from "@/components/home/GrowthMap";
-import Bento from "@/components/home/Bento";
-import LaunchKit from "@/components/home/LaunchKit";
-import Pricing from "@/components/home/Pricing";
-import { Finder, ProfitCalc } from "@/components/home/Finder";
 import { Contact, Faq, Segments, Team } from "@/components/home/Closing";
+import { bzFaqs, bzProblems, capabilities, method } from "@/content/site";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Marquee />
-      <Problems />
-      <GrowthMap />
-      <Bento />
-      <LaunchKit />
-      <Pricing />
-      <Finder />
-      <ProfitCalc />
+      <BzHero />
+      <Marquee items={capabilities} label="What we do" />
+      <Pillars />
+      <Services />
+      <Problems problems={bzProblems} />
+      <GrowthMap
+        stages={method}
+        id="method"
+        kicker="The Zen method"
+        title={<>Calm process.<br /><span className="serif sun">Loud results.</span></>}
+      />
       <Segments />
       <Team />
-      <Faq />
+      <Faq items={bzFaqs} />
       <Contact />
     </>
   );
