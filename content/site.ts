@@ -59,6 +59,18 @@ export const method = [
   { n: "05", title: "Grow", body: "Scale what works, bring customers back, and report it all in plain language.", tools: ["WhatsApp", "Reports"] },
 ];
 
+// Pitch decks: PDFs and cover JPGs in public/decks, made by D:\Claude-Projects\brandzen\pitch-decks.
+export const decks = [
+  { slug: "brandzen-agency", title: "BrandZen overview", slides: 9, blurb: "Everything we do, who we work with and how." },
+  { slug: "brandzen-ecommerce", title: "E-commerce & D2C", slides: 8, blurb: "Store launch, profit-first ads, fewer returns." },
+  { slug: "brandzen-restaurants", title: "Restaurants & cafes", slides: 8, blurb: "Reels, ads and local search that fill tables." },
+  { slug: "brandzen-clinics", title: "Clinics", slides: 8, blurb: "Content and ads that build patient trust." },
+  { slug: "brandzen-salons", title: "Salons", slides: 8, blurb: "Transformation reels that fill weekday chairs." },
+  { slug: "brandzen-hotels-travel", title: "Hotels & travel", slides: 8, blurb: "More direct bookings, fuller departures." },
+  { slug: "brandzen-real-estate", title: "Real estate", slides: 8, blurb: "Lead ads and follow-up that bring site visits." },
+  { slug: "brandzen-political-campaigns", title: "Political campaigns", slides: 12, blurb: "Your message on every phone in the constituency." },
+];
+
 export const bzFaqs = [
   { q: "What does BrandZen do?", a: "We’re a full-service marketing agency: brand identity, social media, performance ads, local SEO, websites and AI reels. Our e-commerce arm, SellandGrow, focuses on online sellers." },
   { q: "How is BrandZen different from SellandGrow?", a: "BrandZen is the umbrella. SellandGrow is the BrandZen team that only works with e-commerce sellers, with fixed monthly plans built for online stores." },
