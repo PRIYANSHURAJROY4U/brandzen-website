@@ -2,7 +2,7 @@
 
 Next.js (App Router) site for BrandZen, the umbrella marketing agency ("Brand. Sell. Grow."), exported as static files and deployed to GitHub Pages on every push to `main`.
 
-Live: https://priyanshurajroy4u.github.io/brandzen-website/
+Live: https://brandzen.in
 
 ## Pages
 - `/`: BrandZen home (services, Brand/Sell/Grow pillars, the Zen method, segments, team, FAQ, contact)

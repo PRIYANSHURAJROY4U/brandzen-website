@@ -20,7 +20,7 @@ jobs:
     env:
       # Site is served from /brandzen-website until a custom domain is added.
       # After adding the domain (and public/CNAME), set this to "".
-      BASE_PATH: /brandzen-website
+      BASE_PATH: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

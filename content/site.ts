@@ -6,7 +6,7 @@
 export const site = {
   name: "BrandZen",
   handle: "@brandzen4u",
-  domain: "", // TODO: add once purchased (then add public/CNAME and drop the basePath)
+  domain: "brandzen.in",
   tagline: "Brand. Sell. Grow.",
   // Empty values are hidden on the site.
   contact: {
