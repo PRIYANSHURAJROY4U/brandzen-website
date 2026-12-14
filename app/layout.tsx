@@ -10,9 +10,11 @@ const display = Sora({ subsets: ["latin"], variable: "--f-display", weight: ["40
 const serif = Instrument_Serif({ subsets: ["latin"], variable: "--f-serif", weight: "400", style: ["italic", "normal"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://brandzen.in"),
+  alternates: { canonical: "/" },
   title: { default: "BrandZen · Brand. Sell. Grow.", template: "%s · BrandZen" },
-  description: "BrandZen is a marketing agency in India for brand identity, social media, Meta and Google ads, local SEO, websites and AI reels. SellandGrow, our e-commerce arm, grows online sellers from ₹4,999/month.",
-  openGraph: { title: "BrandZen · Brand. Sell. Grow.", description: "Brand identity, social media, ads, local SEO, AI reels and e-commerce growth. A calm, senior team from India’s tier-1 colleges.", type: "website" },
+  description: "BrandZen is a marketing agency in India for brand identity, social media, Meta and Google ads, local SEO, websites and AI reels. Sell and Grow, our e-commerce arm, grows online sellers from ₹4,999/month.",
+  openGraph: { title: "BrandZen · Brand. Sell. Grow.", description: "Brand identity, social media, ads, local SEO, AI reels and e-commerce growth. A calm, senior team from India’s tier-1 colleges.", type: "website", url: "https://brandzen.in", siteName: "BrandZen", locale: "en_IN" },
 };
 
 export const viewport: Viewport = { themeColor: "#0b0a12" };

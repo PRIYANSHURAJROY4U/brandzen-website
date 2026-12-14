@@ -7,6 +7,7 @@ import { Arrow } from "@/components/Icons";
 import QuoteBand from "@/components/QuoteBand";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/social-media/" },
   title: "Social media & influencer marketing",
   description: "Content calendars, daily posting, paid boosts and influencer campaigns for Indian brands. Social media management by BrandZen.",
 };

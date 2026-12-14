@@ -90,7 +90,7 @@ export default function Hero() {
     <section className="hero" ref={root}>
       <div className="hero-bg" aria-hidden><div className="gridlines" /><div className="blob b1" /><div className="blob b2" /></div>
       <div>
-        <span className="sg-badge"><Mark /> <span><b>SellandGrow</b> by BrandZen · e-commerce</span></span>
+        <span className="sg-badge"><Mark /> <span><b>Sell and Grow</b> by BrandZen · e-commerce</span></span>
         <h1>
           <span className="line"><span>Sell more.</span></span>
           <span className="line"><span><span className="amp">&amp;</span>Grow</span></span>

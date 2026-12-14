@@ -10,8 +10,9 @@ import { Contact, Faq } from "@/components/home/Closing";
 import { faqs, platforms, problems, stages } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "SellandGrow · E-commerce growth",
-  description: "SellandGrow by BrandZen: store launch, profit-first Meta and Google ads, RTO control and retention for Indian online sellers. Plans from ₹4,999/month.",
+  alternates: { canonical: "/sellandgrow/" },
+  title: "Sell and Grow · E-commerce growth",
+  description: "Sell and Grow by BrandZen: store launch, profit-first Meta and Google ads, RTO control and retention for Indian online sellers. Plans from ₹4,999/month.",
 };
 
 export default function SellandGrow() {

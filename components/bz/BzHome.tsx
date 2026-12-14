@@ -51,7 +51,7 @@ export function BzHero() {
         </h1>
         <p className="hero-lead">
           <strong>BrandZen builds brands people remember, then turns that attention into sales.</strong> Identity, social media, ads,
-          local SEO, websites and AI reels, plus SellandGrow for e-commerce. Run by a calm, senior team from India’s tier-1 colleges.
+          local SEO, websites and AI reels, plus Sell and Grow for e-commerce. Run by a calm, senior team from India’s tier-1 colleges.
         </p>
         <div className="hero-ctas">
           <Link href="#contact" className="btn" data-magnetic>Get a free consultation <Arrow /></Link>
@@ -59,7 +59,7 @@ export function BzHero() {
         </div>
         <div className="hero-proof">
           <span><Cap /> Tier-1 college team</span>
-          <span><Shield /> Results over vanity metrics</span>
+          <span><Shield /> Real results, not just likes</span>
           <span><Check /> Monthly, no lock-in</span>
         </div>
       </div>

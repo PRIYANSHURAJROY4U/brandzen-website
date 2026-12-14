@@ -7,6 +7,7 @@ import { Arrow } from "@/components/Icons";
 import QuoteBand from "@/components/QuoteBand";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ai-reels/" },
   title: "AI reel generation",
   description: "AI-generated product reels, explainers and UGC-style ads in English, Hindi and Hinglish. Scripted and directed by the BrandZen team.",
 };

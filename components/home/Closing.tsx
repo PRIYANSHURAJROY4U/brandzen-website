@@ -22,9 +22,9 @@ export function Segments() {
               </div>
             </div>
             <div className="tags"><span>E-commerce</span><span>From ₹4,999/mo</span></div>
-            <h3>SellandGrow</h3>
+            <h3>Sell and Grow</h3>
             <p>Our e-commerce arm. Store launch, profit-first ads, RTO control and retention for online sellers.</p>
-            <span className="btn">Explore SellandGrow <Arrow /></span>
+            <span className="btn">Explore Sell and Grow <Arrow /></span>
           </Link>
           <Link href="/social-media/" className="segcard s1" data-cursor="Explore" data-reveal>
             <div className="seg-art" aria-hidden>
@@ -105,7 +105,7 @@ export function Contact({ heading = "Let’s grow your brand.", defaultService =
     const on = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest<HTMLElement>("[data-plan]");
       const p = a && plans.find((x) => x.id === a.dataset.plan);
-      if (p) setService(`SellandGrow ${p.name}`);
+      if (p) setService(`Sell and Grow ${p.name}`);
     };
     document.addEventListener("click", on);
     return () => document.removeEventListener("click", on);
@@ -180,8 +180,8 @@ export function Contact({ heading = "Let’s grow your brand.", defaultService =
                   <option>Website</option>
                   <option>AI reel generation</option>
                 </optgroup>
-                <optgroup label="SellandGrow (e-commerce)">
-                  {plans.map((p) => <option key={p.id}>SellandGrow {p.name}</option>)}
+                <optgroup label="Sell and Grow (e-commerce)">
+                  {plans.map((p) => <option key={p.id}>Sell and Grow {p.name}</option>)}
                   <option>Store launch kit</option>
                 </optgroup>
               </select>

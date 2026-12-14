@@ -78,7 +78,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h4>SellandGrow</h4>
+          <h4>Sell and Grow</h4>
           <ul>
             <li><Link href="/sellandgrow/">E-commerce growth</Link></li>
             <li><Link href="/sellandgrow/#pricing">Plans &amp; pricing</Link></li>

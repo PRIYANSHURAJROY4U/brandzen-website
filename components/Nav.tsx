@@ -9,7 +9,7 @@ import Mark from "./Mark";
 const links = [
   { href: "/#services", label: "Services", match: ["/social-media/", "/ai-reels/"] },
   { href: "/#method", label: "How we work", match: [] as string[] },
-  { href: "/sellandgrow/", label: "SellandGrow", match: ["/sellandgrow/"] },
+  { href: "/sellandgrow/", label: "Sell and Grow", match: ["/sellandgrow/"] },
 ];
 
 // The mobile menu has room for every page.
@@ -17,7 +17,7 @@ const mlinks = [
   { href: "/#services", label: "Services" },
   { href: "/social-media/", label: "Social media" },
   { href: "/ai-reels/", label: "AI reels" },
-  { href: "/sellandgrow/", label: "SellandGrow" },
+  { href: "/sellandgrow/", label: "Sell and Grow" },
   { href: "/#method", label: "How we work" },
 ];
 

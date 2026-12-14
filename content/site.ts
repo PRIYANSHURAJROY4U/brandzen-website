@@ -1,6 +1,6 @@
 // Single source of truth for site copy, plans and prices.
-// BrandZen is the umbrella agency. SellandGrow is its e-commerce segment;
-// SellandGrow prices and plans come from the SellandGrow pricing sheet.
+// BrandZen is the umbrella agency. Sell and Grow is its e-commerce segment;
+// Sell and Grow prices and plans come from the Sell and Grow pricing sheet.
 // Swap this file for a CMS / API fetch later without touching components.
 
 export const site = {
@@ -28,7 +28,7 @@ export const capabilities = [
 export type Pillar = { k: "brand" | "sell" | "grow"; word: string; line: string; items: string[] };
 export const pillars: Pillar[] = [
   { k: "brand", word: "Brand.", line: "Look like the brand people already trust.", items: ["Brand strategy & positioning", "Logo & visual identity", "Brand voice & messaging", "Websites & landing pages"] },
-  { k: "sell", word: "Sell.", line: "Turn attention into orders, leads and walk-ins.", items: ["Meta & Google Ads", "E-commerce launch (SellandGrow)", "Local SEO & Google Business Profile", "Conversion-focused pages"] },
+  { k: "sell", word: "Sell.", line: "Turn attention into orders, leads and walk-ins.", items: ["Meta & Google Ads", "E-commerce launch (Sell and Grow)", "Local SEO & Google Business Profile", "Conversion-focused pages"] },
   { k: "grow", word: "Grow.", line: "Keep the momentum compounding, month after month.", items: ["Social media & content", "AI reels & short video", "Influencer campaigns", "WhatsApp retention & CRM"] },
 ];
 
@@ -37,7 +37,7 @@ export const services = [
   { k: "social", title: "Social media & content", body: "Calendars, design, reels and posting, run every month so your feed never goes quiet.", href: "/social-media/" },
   { k: "ads", title: "Ads that bring customers", body: "Instagram, Facebook and Google ads that bring real enquiries and sales at a cost that makes sense.", href: "#contact" },
   { k: "seo", title: "Local SEO", body: "Google Business Profile, reviews and local search so nearby customers find you first.", href: "#contact" },
-  { k: "ecom", title: "E-commerce growth", body: "We set up your online store, run ads that make profit and cut returned orders, through SellandGrow.", href: "/sellandgrow/" },
+  { k: "ecom", title: "E-commerce growth", body: "We set up your online store, run ads that make profit and cut returned orders, through Sell and Grow.", href: "/sellandgrow/" },
   { k: "reels", title: "AI reels", body: "Scroll-stopping product reels and explainers, made with AI and directed by people.", href: "/ai-reels/" },
   { k: "web", title: "Websites", body: "Fast, good-looking sites and landing pages designed to turn visits into enquiries.", href: "#contact" },
 ];
@@ -47,7 +47,7 @@ export const bzProblems = [
   { q: "We post every day but nothing happens.", a: "A content system built on hooks, formats and goals, with monthly reviews of what actually worked." },
   { q: "Our ads burn money.", a: "We rebuild your ads around real enquiries and profit, try new ad designs every week and stop what doesn’t pay." },
   { q: "Local customers can’t find us on Google.", a: "Google Business Profile, reviews and local SEO so you show up when people nearby search." },
-  { q: "We want to start selling online.", a: "SellandGrow, our e-commerce arm, launches your store and runs profit-first ads from day one." },
+  { q: "We want to start selling online.", a: "Sell and Grow, our e-commerce arm, launches your store and runs profit-first ads from day one." },
   { q: "We need more content than we can shoot.", a: "AI reels give you a steady stream of on-brand video without a full shoot every time." },
 ];
 
@@ -72,15 +72,15 @@ export const decks = [
 ];
 
 export const bzFaqs = [
-  { q: "What does BrandZen do?", a: "We’re a full-service marketing agency: brand identity, social media, performance ads, local SEO, websites and AI reels. Our e-commerce arm, SellandGrow, focuses on online sellers." },
-  { q: "How is BrandZen different from SellandGrow?", a: "BrandZen is the umbrella. SellandGrow is the BrandZen team that only works with e-commerce sellers, with fixed monthly plans built for online stores." },
-  { q: "How much does it cost?", a: "SellandGrow plans start at ₹4,999/month. Branding, social, ads and AI reels are quoted on what you need. Tell us your goals and we’ll send a clear, fixed quote." },
+  { q: "What does BrandZen do?", a: "We’re a full-service marketing agency: brand identity, social media, performance ads, local SEO, websites and AI reels. Our e-commerce arm, Sell and Grow, focuses on online sellers." },
+  { q: "How is BrandZen different from Sell and Grow?", a: "BrandZen is the umbrella. Sell and Grow is the BrandZen team that only works with e-commerce sellers, with fixed monthly plans built for online stores." },
+  { q: "How much does it cost?", a: "Sell and Grow plans start at ₹4,999/month. Branding, social, ads and AI reels are quoted on what you need. Tell us your goals and we’ll send a clear, fixed quote." },
   { q: "Who is on the team?", a: "A small, senior team from India’s tier-1 colleges with hands-on experience in marketing, content and e-commerce." },
   { q: "Is there a lock-in?", a: "No long contracts. Retainers are monthly. We earn the next month with results." },
   { q: "Can I start with just one service?", a: "Yes. Many clients start with social media, ads or a brand refresh and add more as they grow." },
 ];
 
-/* ================= SellandGrow (e-commerce segment) ================= */
+/* ================= Sell and Grow (e-commerce segment) ================= */
 
 export const platforms = [
   "Meta Ads", "Google Ads", "Shopify", "WooCommerce", "Razorpay", "Shiprocket",
