@@ -16,6 +16,10 @@ export const site = {
     instagram: "https://www.instagram.com/brandzen4u/",
     city: "India",
   },
+  // Contact form delivery (FormSubmit, no account). Enquiries arrive at this inbox.
+  // After the first submission FormSubmit emails an "Activate" link; once activated
+  // you can swap the address here for the random alias string they send.
+  formEndpoint: "https://formsubmit.co/ajax/priyanshufind4u@gmail.com",
 };
 
 /* ================= BrandZen (umbrella) ================= */

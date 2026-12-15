@@ -28,7 +28,7 @@ export default function SellandGrow() {
       <Finder />
       <ProfitCalc />
       <Faq items={faqs} />
-      <Contact heading="Let’s grow your sales." />
+      <Contact heading="Let’s grow your sales." defaultNeeds={["Online store (Sell and Grow)"]} />
     </>
   );
 }

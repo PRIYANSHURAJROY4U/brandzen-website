@@ -5,6 +5,7 @@ import Cursor from "@/components/Cursor";
 import Motion from "@/components/Motion";
 import Nav from "@/components/Nav";
 import { Fab, Footer, Preloader } from "@/components/Chrome";
+import ContactPopup from "@/components/ContactPopup";
 
 const display = Sora({ subsets: ["latin"], variable: "--f-display", weight: ["400", "500", "600", "700", "800"] });
 const serif = Instrument_Serif({ subsets: ["latin"], variable: "--f-serif", weight: "400", style: ["italic", "normal"] });
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <Fab />
+        <ContactPopup />
       </body>
     </html>
   );

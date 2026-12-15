@@ -62,7 +62,7 @@ export default function Social() {
 
       <QuoteBand service="Social media & influencer marketing" points={["Platforms and posts per month", "Reels and shoots needed", "Boosting budget and targeting", "Number and tier of creators", "Community management hours"]} />
 
-      <Contact heading="Let’s get your feed moving." defaultService="Social media & influencer marketing" />
+      <Contact heading="Let’s get your feed moving." defaultNeeds={["Social media"]} />
     </>
   );
 }

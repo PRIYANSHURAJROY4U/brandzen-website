@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
-import { plans, site } from "@/content/site";
+import ContactForm from "../ContactForm";
 import { Arrow, Briefcase, Cap, Chat, Check, Heart, Plus, Target, Users } from "../Icons";
 
 export function Segments() {
@@ -93,108 +92,22 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   );
 }
 
-type Errs = Partial<Record<"name" | "phone" | "message", string>>;
-
-export function Contact({ heading = "Let’s grow your brand.", defaultService = "" }: { heading?: string; defaultService?: string }) {
-  const [service, setService] = useState(defaultService);
-  const [errs, setErrs] = useState<Errs>({});
-  const [sent, setSent] = useState(false);
-
-  // Any [data-plan] link on the page preselects the plan here.
-  useEffect(() => {
-    const on = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest<HTMLElement>("[data-plan]");
-      const p = a && plans.find((x) => x.id === a.dataset.plan);
-      if (p) setService(`Sell and Grow ${p.name}`);
-    };
-    document.addEventListener("click", on);
-    return () => document.removeEventListener("click", on);
-  }, []);
-
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const get = (k: string) => String(d.get(k) ?? "").trim();
-    const next: Errs = {};
-    if (!get("name")) next.name = "Please tell us your name.";
-    if (!/^[+\d][\d\s-]{8,}$/.test(get("phone"))) next.phone = "Enter a valid phone number, e.g. 98765 43210.";
-    if (!get("message")) next.message = "A line about your business helps us prepare.";
-    setErrs(next);
-    if (Object.keys(next).length) {
-      (e.currentTarget.querySelector(`[name=${Object.keys(next)[0]}]`) as HTMLElement)?.focus();
-      return;
-    }
-    const text = [`Name: ${get("name")}`, `Phone: ${get("phone")}`, get("brand") && `Brand: ${get("brand")}`, get("site") && `Website: ${get("site")}`, get("service") && `Interested in: ${get("service")}`, "", get("message")].filter((x) => x !== "" && x !== undefined).join("\n");
-    const { whatsapp, email } = site.contact;
-    // TODO: swap for a form endpoint / CRM API when available.
-    if (whatsapp) window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    else if (email) window.location.href = `mailto:${email}?subject=${encodeURIComponent("BrandZen audit request")}&body=${encodeURIComponent(text)}`;
-    setSent(true);
-  };
-
-  const fld = (k: keyof Errs) => ({ "data-err": errs[k] ? "" : undefined } as Record<string, string | undefined>);
-
+export function Contact({ heading = "Let’s grow your brand.", defaultNeeds = [] }: { heading?: string; defaultNeeds?: string[] }) {
   return (
     <section className="cta" id="contact" aria-labelledby="cta-title">
       <div>
-        <span className="kicker">Free brand audit</span>
+        <span className="kicker">Free consultation</span>
         <h2 id="cta-title" style={{ marginTop: 16 }}>{heading}</h2>
-        <p>Tell us about your business. We’ll look at your brand, ads and online presence, and come back with three things to fix first. Free, no strings.</p>
+        <p>Share a few details and we’ll call you back with honest ideas for your brand. Free, no strings attached.</p>
         <ul className="cta-list">
           <li><Check /> Reply within one working day</li>
           <li><Check /> A real person from the team, not a bot</li>
           <li><Check /> Honest advice, even if it’s “not yet”</li>
         </ul>
       </div>
-      <form className="form" onSubmit={submit} noValidate>
-        {sent ? (
-          <div className="form-ok" role="status">
-            <div className="tick"><Check /></div>
-            <h3>Thanks, we’ve got it.</h3>
-            <p className="mute" style={{ marginTop: 8 }}>Your message is ready to send in the window that opened. We’ll get back within one working day.</p>
-            <button type="button" className="link-btn" style={{ marginTop: 16 }} onClick={() => setSent(false)}>Send another</button>
-          </div>
-        ) : (
-          <>
-            <div className="fld" {...fld("name")}>
-              <label htmlFor="f-name">Your name *</label>
-              <input id="f-name" name="name" autoComplete="name" aria-invalid={!!errs.name} aria-describedby={errs.name ? "e-name" : undefined} />
-              {errs.name && <span className="err" id="e-name">{errs.name}</span>}
-            </div>
-            <div className="fld" {...fld("phone")}>
-              <label htmlFor="f-phone">Phone / WhatsApp *</label>
-              <input id="f-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!errs.phone} aria-describedby={errs.phone ? "e-phone" : undefined} />
-              {errs.phone && <span className="err" id="e-phone">{errs.phone}</span>}
-            </div>
-            <div className="fld"><label htmlFor="f-brand">Brand name</label><input id="f-brand" name="brand" autoComplete="organization" /></div>
-            <div className="fld"><label htmlFor="f-site">Website or Instagram</label><input id="f-site" name="site" autoComplete="url" /></div>
-            <div className="fld full">
-              <label htmlFor="f-svc">What do you need?</label>
-              <select id="f-svc" name="service" value={service} onChange={(e) => setService(e.target.value)}>
-                <option value="">Not sure yet</option>
-                <optgroup label="BrandZen">
-                  <option>Brand identity</option>
-                  <option>Social media &amp; influencer marketing</option>
-                  <option>Performance ads (Meta / Google)</option>
-                  <option>Local SEO</option>
-                  <option>Website</option>
-                  <option>AI reel generation</option>
-                </optgroup>
-                <optgroup label="Sell and Grow (e-commerce)">
-                  {plans.map((p) => <option key={p.id}>Sell and Grow {p.name}</option>)}
-                  <option>Store launch kit</option>
-                </optgroup>
-              </select>
-            </div>
-            <div className="fld full" {...fld("message")}>
-              <label htmlFor="f-msg">What does your business do, and what’s the main goal? *</label>
-              <textarea id="f-msg" name="message" rows={3} aria-invalid={!!errs.message} aria-describedby={errs.message ? "e-msg" : undefined} />
-              {errs.message && <span className="err" id="e-msg">{errs.message}</span>}
-            </div>
-            <div className="full"><button className="btn" type="submit" data-magnetic>Get my free audit <Arrow /></button></div>
-          </>
-        )}
-      </form>
+      <div className="form">
+        <ContactForm defaultNeeds={defaultNeeds} source="Contact section" />
+      </div>
     </section>
   );
 }

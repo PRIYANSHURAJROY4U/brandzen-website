@@ -756,3 +756,70 @@ html[data-theme="light"] .preloader { background: var(--ink); }
 .deck-foot i svg { width: 16px; height: 16px; }
 @media (max-width: 1000px) { .decks { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .decks { grid-template-columns: 1fr; } }
+
+/* ================= Enquiry form (contact section + popup) ================= */
+.cta .form { display: block; }
+.cform { display: grid; gap: 18px; }
+.cform .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cform fieldset.fld { border: 0; padding: 0; margin: 0; min-width: 0; }
+.cform legend { font-size: 14px; font-weight: 600; color: var(--mute); margin-bottom: 10px; padding: 0; }
+.cform .opt-tag { font-weight: 500; font-size: 12px; color: var(--mute); opacity: 0.75; margin-left: 4px; }
+.cform input::placeholder, .cform textarea::placeholder { color: var(--mute); opacity: 0.6; }
+.cf-phone { display: flex; align-items: stretch; border-radius: 14px; background: var(--ink-2); border: 1px solid var(--line-2); transition: border-color 0.2s, box-shadow 0.2s; }
+.cf-phone span { display: grid; place-items: center; padding: 0 12px 0 16px; font-weight: 600; color: var(--mute); border-right: 1px solid var(--line-2); }
+.fld .cf-phone input { border: 0; background: transparent; box-shadow: none !important; }
+.cf-phone:focus-within { border-color: var(--sun); box-shadow: 0 0 0 3px rgba(255, 122, 47, 0.2); }
+.fld[data-err] .cf-phone { border-color: var(--coral); }
+.cf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-chip { position: relative; }
+.cf-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.cf-chip span { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line-2); font-size: 14px; font-weight: 600; color: var(--mute); cursor: pointer; user-select: none; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease); }
+.cf-chip span svg { width: 14px; }
+.cf-chip span:hover { border-color: var(--sun); color: var(--text); }
+.cf-chip input:checked + span { background: var(--sun); border-color: var(--sun); color: var(--on-sun); }
+.cf-chip input:focus-visible + span { outline: 2px solid var(--sun); outline-offset: 2px; }
+.cf-chip span:active { transform: scale(0.96); }
+.cf-plan { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 6px 6px 6px 14px; border-radius: 99px; background: rgba(255, 122, 47, 0.12); border: 1px solid rgba(255, 122, 47, 0.4); font-size: 14px; font-weight: 600; }
+.cf-plan button { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+.cf-plan button:hover { background: rgba(var(--fg-rgb), 0.08); }
+.cf-plan svg { width: 14px; }
+.cf-submit { width: 100%; justify-content: center; min-height: 58px; font-size: 17px; }
+.cf-submit[disabled] { opacity: 0.75; cursor: progress; }
+.spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
+.cf-note { font-size: 13px; color: var(--mute); text-align: center; margin-top: -6px; }
+.cf-fail { font-size: 14px; color: var(--coral); line-height: 1.5; }
+.cf-fail a { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; gap: 6px; align-items: center; }
+.cf-fail svg { width: 16px; }
+.cform-done { text-align: center; padding: 36px 8px; animation: cardin 0.6s var(--ease); }
+.cform-done .tick { width: 72px; height: 72px; border-radius: 50%; background: var(--sun); color: var(--on-sun); display: grid; place-items: center; margin: 0 auto 18px; animation: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cform-done .tick svg { width: 34px; }
+.cform-done h3 { font-size: clamp(24px, 2.4vw, 32px); }
+.cform-done p { color: var(--mute); margin: 10px auto 18px; max-width: 36ch; }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } }
+
+/* popup */
+.cpop { position: fixed; inset: 0; z-index: 450; display: grid; place-items: center; padding: 16px; background: rgba(6, 5, 10, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fadein 0.35s ease; }
+html[data-theme="light"] .cpop { background: rgba(21, 19, 29, 0.38); }
+.cpop-card { position: relative; width: min(540px, 100%); max-height: calc(100svh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(24px, 4vw, 36px); border-radius: 28px; background: var(--ink-2); border: 1px solid var(--line-2); box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 122, 47, 0.08); animation: popin 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+.cpop-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 28px 28px 0 0; background: linear-gradient(90deg, var(--plum), var(--sun)); }
+.cpop-card header { margin-bottom: 20px; padding-right: 36px; }
+.cpop-card h2 { font-size: clamp(28px, 4vw, 38px); line-height: 1.02; margin: 12px 0 10px; }
+.cpop-card header p { color: var(--mute); font-size: 15.5px; }
+.cpop-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: rgba(var(--fg-rgb), 0.04); color: var(--text); transition: transform 0.3s var(--ease), border-color 0.2s, background 0.2s; z-index: 1; }
+.cpop-x:hover { transform: rotate(90deg); border-color: var(--sun); background: rgba(255, 122, 47, 0.1); }
+.cpop-x svg { width: 20px; }
+.cpop-later { display: block; margin: 14px auto 0; min-height: 40px; padding: 0 8px; font-size: 14px; color: var(--mute); text-decoration: underline; text-underline-offset: 4px; }
+.cpop-later:hover { color: var(--text); }
+.cform.compact .cf-note { display: none; }
+html.pop-open, html.pop-open body { overflow: hidden; }
+html.pop-open .fab { opacity: 0; pointer-events: none; }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes popin { from { opacity: 0; transform: translateY(28px) scale(0.96); } }
+@media (max-width: 600px) {
+  .cform .cf-row { grid-template-columns: 1fr; }
+  .cpop { place-items: end center; padding: 0; }
+  .cpop-card { width: 100%; border-radius: 26px 26px 0 0; max-height: 92svh; animation-name: sheetin; }
+  .cpop-card::before { border-radius: 26px 26px 0 0; }
+  .cf-chip span { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+}
+@keyframes sheetin { from { transform: translateY(100%); } }

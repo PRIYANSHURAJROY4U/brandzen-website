@@ -58,7 +58,7 @@ export default function AiReels() {
 
       <QuoteBand service="AI reel generation" points={["Number of reels per month", "Reel length and format", "Voiceover language (English, Hindi, Hinglish)", "Ad versions and cut-downs", "Turnaround time"]} />
 
-      <Contact heading="Let’s make your first reel." defaultService="AI reel generation" />
+      <Contact heading="Let’s make your first reel." defaultNeeds={["AI reels"]} />
     </>
   );
 }
